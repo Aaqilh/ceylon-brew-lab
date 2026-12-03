@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ceylon Brew Lab | Artisanal Roasts & Ceylon Spiced Infusions</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        coffee: {
+                            900: '#140D08',
+                            800: '#1B120C',
+                            700: '#2A1C13',
+                            600: '#3D281C',
+                            100: '#F5EBE6'
+                        },
+                        gold: {
+                            400: '#E5C158',
+                            500: '#D4AF37',
+                            600: '#B89327'
+                        },
+                        cream: '#F7F3EE'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['Poppins', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #1B120C;
+            color: #F7F3EE;
+            font-family: 'Poppins', sans-serif;
+        }
+        .mascot-bounce {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+        .pulse-glow {
+            animation: glow 2s infinite alternate;
+        }
+        @keyframes glow {
+            from { box-shadow: 0 0 10px rgba(212, 175, 55, 0.2); }
+            to { box-shadow: 0 0 25px rgba(212, 175, 55, 0.6); }
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #140D08;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3D281C;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+    </style>
+</head>
+<body class="bg-coffee-800 text-cream antialiased selection:bg-gold-500 selection:text-coffee-900 min-h-screen flex flex-col justify-between">
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-40 bg-coffee-900/90 backdrop-blur-md border-b border-coffee-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-3 group">
+                <div class="w-10 h-10 rounded-full bg-gold-500/10 border border-gold-500 flex items-center justify-center text-gold-500 group-hover:bg-gold-500 group-hover:text-coffee-900 transition-all duration-300">
+                    <i class="fa-solid fa-mug-hot text-xl"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-serif text-xl sm:text-2xl font-bold tracking-wider text-cream group-hover:text-gold-500 transition-colors">CEYLON BREW LAB</span>
+                    <span class="text-[10px] tracking-widest text-gold-500 uppercase -mt-1">Craft Specialty Café</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                <a href="#features" class="hover:text-gold-500 transition-colors">Why Us</a>
+                <a href="#builder" class="hover:text-gold-500 transition-colors">Spice Brew Lab</a>
+                <a href="#pricing" class="hover:text-gold-500 transition-colors">Passes & Tier Pricing</a>
+                <a href="#built-how" class="hover:text-gold-500 transition-colors">AI Process</a>
+            </nav>
+
+            <div class="flex items-center space-x-4">
+                <button onclick="toggleCartModal()" class="relative p-2 text-cream hover:text-gold-500 transition-colors focus:outline-none" aria-label="View Shopping Cart">
+                    <i class="fa-solid fa-bag-shopping text-2xl"></i>
+                    <span id="cart-count" class="absolute -top-1 -right-1 bg-gold-500 text-coffee-900 font-bold text-xs w-5 h-5 rounded-full flex items-center justify-center shadow-lg">0</span>
+                </button>
+                <a href="#builder" class="hidden sm:inline-flex items-center px-4 py-2 text-sm font-semibold text-coffee-900 bg-gold-500 rounded-lg hover:bg-gold-400 transition-all transform hover:scale-105 shadow-md">
+                    Order Now
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <!-- Hero Section -->
+        <section class="relative min-h-[85vh] flex items-center justify-center overflow-hidden py-16 sm:py-24 px-4 bg-gradient-to-b from-coffee-900 via-coffee-800 to-coffee-900">
+            <!-- Background Decorative Lighting -->
+            <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="max-w-5xl mx-auto text-center relative z-10 flex flex-col items-center">
+                <span class="inline-block px-4 py-1.5 mb-6 text-xs font-semibold tracking-widest text-gold-500 uppercase bg-gold-500/10 border border-gold-500/30 rounded-full">
+                    <i class="fa-solid fa-leaf mr-2"></i> 100% Sri Lankan Single-Origin
+                </span>
+                
+                <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold text-cream leading-tight mb-6">
+                    Ceylon Brew Lab
+                </h1>
+                
+                <p class="text-lg sm:text-2xl text-cream/80 max-w-2xl mb-10 font-light italic font-serif">
+                    "Artisanal Roasts, Ceylon Spiced Infusions, & Pure Solace"
+                </p>
+                
+                <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+                    <a href="#builder" class="w-full sm:w-auto px-8 py-4 text-base font-semibold text-coffee-900 bg-gold-500 rounded-xl hover:bg-gold-400 transition-all duration-300 transform hover:scale-105 shadow-xl pulse-glow text-center">
+                        <i class="fa-solid fa-mug-saucer mr-2"></i> Order Online / Reserve Table
+                    </a>
+                    <a href="#mascot-section" class="w-full sm:w-auto px-8 py-4 text-base font-semibold text-cream bg-coffee-700/60 border border-coffee-600 rounded-xl hover:bg-coffee-700 hover:border-gold-500/50 transition-all duration-300 text-center">
+                        <i class="fa-solid fa-comments mr-2"></i> Talk to Kavi Bear
+                    </a>
+                </div>
+
+                <!-- Stats summary -->
+                <div class="mt-16 grid grid-cols-2 md:grid-cols-3 gap-6 pt-10 border-t border-coffee-700/50 w-full max-w-3xl">
+                    <div class="text-center">
+                        <div class="font-serif text-2xl md:text-3xl font-bold text-gold-500">1,200m+</div>
+                        <div class="text-xs text-cream/60 mt-1 uppercase tracking-wider">Kotmale Elevation Beans</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="font-serif text-2xl md:text-3xl font-bold text-gold-500">100%</div>
+                        <div class="text-xs text-cream/60 mt-1 uppercase tracking-wider">Organic Ceylon Spices</div>
+                    </div>
+                    <div class="text-center col-span-2 md:col-span-1">
+                        <div class="font-serif text-2xl md:text-3xl font-bold text-gold-500">Zero</div>
+                        <div class="text-xs text-cream/60 mt-1 uppercase tracking-wider">Plastic Waste Footprint</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Mascot Section -->
+        <section id="mascot-section" class="py-16 px-4 bg-coffee-900/50 border-y border-coffee-700/50 relative">
+            <div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-center gap-8 text-center md:text-left">
+                <!-- Mascot Visual Trigger -->
+                <div class="relative cursor-pointer group" onclick="speakMascotQuote()" title="Click to hear Kavi speak!">
+                    <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-full bg-gradient-to-br from-coffee-700 to-coffee-900 border-2 border-gold-500/60 flex items-center justify-center shadow-2xl mascot-bounce relative overflow-hidden group-hover:border-gold-500 transition-colors">
+                        <!-- SVG Mascot Character (Kavi the Coffee Bear) -->
+                        <svg class="w-32 h-32 text-gold-500" viewBox="0 0 100 100" fill="currentColor">
+                            <!-- Ears -->
+                            <circle cx="28" cy="25" r="14" fill="#2A1C13" stroke="#D4AF37" stroke-width="2"/>
+                            <circle cx="28" cy="25" r="8" fill="#D4AF37"/>
+                            <circle cx="72" cy="25" r="14" fill="#2A1C13" stroke="#D4AF37" stroke-width="2"/>
+                            <circle cx="72" cy="25" r="8" fill="#D4AF37"/>
+                            <!-- Head -->
+                            <circle cx="50" cy="50" r="34" fill="#2A1C13" stroke="#D4AF37" stroke-width="2"/>
+                            <!-- Eyes -->
+                            <circle cx="40" cy="42" r="4" fill="#F7F3EE"/>
+                            <circle cx="40" cy="42" r="2" fill="#140D08"/>
+                            <circle cx="60" cy="42" r="4" fill="#F7F3EE"/>
+                            <circle cx="60" cy="42" r="2" fill="#140D08"/>
+                            <!-- Snout -->
+                            <ellipse cx="50" cy="56" rx="14" ry="10" fill="#3D281C"/>
+                            <!-- Nose -->
+                            <polygon points="50,50 45,55 55,55" fill="#D4AF37"/>
+                            <!-- Mouth -->
+                            <path d="M 45 58 Q 50 63 55 58" stroke="#F7F3EE" stroke-width="2" fill="none" stroke-linecap="round"/>
+                            <!-- Coffee Bean Cap Accent -->
+                            <ellipse cx="50" cy="22" rx="10" ry="5" fill="#D4AF37" transform="rotate(-10 50 22)"/>
+                        </svg>
+                        <div class="absolute bottom-2 bg-gold-500 text-coffee-900 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full">
+                            Click Me! 🔊
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Speech Bubble Box -->
+                <div class="flex-1 max-w-lg">
+                    <div class="relative bg-coffee-700/80 border border-gold-500/40 p-6 rounded-2xl shadow-xl backdrop-blur-sm">
+                        <!-- Speech Tail -->
+                        <div class="hidden md:block absolute -left-3 top-1/2 -translate-y-1/2 w-0 h-0 border-t-8 border-t-transparent border-r-8 border-r-coffee-700/80 border-b-8 border-b-transparent"></div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-gold-500 uppercase tracking-wider flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
+                                Kavi The Coffee Bear (Brew Master)
+                            </span>
+                            <button onclick="speakMascotQuote()" class="text-xs text-cream/70 hover:text-gold-500 flex items-center gap-1">
+                                <i class="fa-solid fa-volume-high"></i> Replay Voice
+                            </button>
+                        </div>
+                        <p id="mascot-speech" class="text-base sm:text-lg text-cream font-serif italic min-h-[3rem] flex items-center">
+                            "Welcome to Ceylon Brew Lab! Need a caffeine boost today? Tap me for a freshly brewed tip!"
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Three Features / Benefits Section -->
+        <section id="features" class="py-20 px-4 max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs uppercase tracking-widest text-gold-500 font-semibold mb-2">Why Coffee Lovers Choose Us</h2>
+                <h3 class="font-serif text-3xl sm:text-5xl font-bold text-cream">Crafted With Ceylon Heart</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-coffee-900/60 border border-coffee-700 rounded-2xl p-8 hover:border-gold-500/60 transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-500 text-2xl mb-6">
+                        <i class="fa-solid fa-mountain-sun"></i>
+                    </div>
+                    <h4 class="font-serif text-2xl font-bold text-cream mb-3">100% Single-Origin Beans</h4>
+                    <p class="text-cream/70 text-sm leading-relaxed">
+                        Ethically harvested from high-elevation smallholder farms in Kotmale and Nuwara Eliya, providing rich chocolatey and berry undertones.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-coffee-900/60 border border-coffee-700 rounded-2xl p-8 hover:border-gold-500/60 transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-500 text-2xl mb-6">
+                        <i class="fa-solid fa-mortar-pestle"></i>
+                    </div>
+                    <h4 class="font-serif text-2xl font-bold text-cream mb-3">Artisanal Spice Infusions</h4>
+                    <p class="text-cream/70 text-sm leading-relaxed">
+                        Infused with pure organic Ceylon Cinnamon bark, crushed Cardamom pods, and natural Kithul Jaggery for a warm signature flavor profile.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-coffee-900/60 border border-coffee-700 rounded-2xl p-8 hover:border-gold-500/60 transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-500 text-2xl mb-6">
+                        <i class="fa-solid fa-recycle"></i>
+                    </div>
+                    <h4 class="font-serif text-2xl font-bold text-cream mb-3">Eco & Zero-Waste Lounge</h4>
+                    <p class="text-cream/70 text-sm leading-relaxed">
+                        100% biodegradable palm-leaf cups, spent coffee grounds repurposed for plant compost, and a serene, plastic-free urban sanctuary.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Working Interactive Element: Custom Coffee Builder -->
+        <section id="builder" class="py-20 px-4 bg-coffee-900/70 border-y border-coffee-700">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="px-3 py-1 bg-gold-500/10 border border-gold-500/40 text-gold-500 text-xs font-bold uppercase rounded-full tracking-wider">Interactive Brew Lab</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold text-cream mt-3">Build Your Custom Ceylon Brew</h2>
+                    <p class="text-cream/70 text-sm mt-3">Customize roast, milk, and signature island spice infusions with real-time price updates in LKR.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Builder Controls -->
+                    <div class="lg:col-span-7 bg-coffee-800 border border-coffee-700 p-6 sm:p-8 rounded-2xl shadow-xl space-y-6">
+                        <!-- Step 1: Base Roast -->
+                        <div>
+                            <label class="block text-xs font-bold text-gold-500 uppercase tracking-wider mb-3">1. Select Coffee Base</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="base-selector">
+                                <button onclick="selectOption('base', 'espresso', 750)" class="option-btn p-3 text-left rounded-xl border border-coffee-600 bg-coffee-900 hover:border-gold-500 transition-all active-option" data-category="base" data-value="espresso">
+                                    <div class="font-semibold text-cream text-sm">Double Espresso</div>
+                                    <div class="text-xs text-gold-500 mt-1">LKR 750</div>
+                                </button>
+                                <button onclick="selectOption('base', 'coldbrew', 950)" class="option-btn p-3 text-left rounded-xl border border-coffee-600 bg-coffee-900 hover:border-gold-500 transition-all" data-category="base" data-value="coldbrew">
+                                    <div class="font-semibold text-cream text-sm">Ceylon Cold Brew</div>
+                                    <div class="text-xs text-gold-500 mt-1">LKR 950</div>
+                                </button>
+                                <button onclick="selectOption('base', 'pourover', 850)" class="option-btn p-3 text-left rounded-xl border border-coffee-600 bg-coffee-900 hover:border-gold-500 transition-all col-span-2 sm:col-span-1" data-category="base" data-value="pourover">
+                                    <div class="font-semibold text-cream text-sm">Hand Pour-Over</div>
+                                    <div class="text-xs text-gold-500 mt-1">LKR 850</div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Milk Option -->
+                        <div>
+                            <label class="block text-xs font-bold text-gold-500 uppercase tracking-wider mb-3">2. Choose Milk / Cream</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                                <button onclick="selectOption('milk', 'none', 0)" class="option-btn p-3 text-left rounded-xl border border-coffee-600 bg-coffee-900 hover:border-gold-500 transition-all active-option" data-category="milk" data-value="none">
+                                    <div class="font-semibold text-cream text-sm">Black / Pure</div>
+                                    <div class="text-xs text-cream/50 mt-1">+ LKR 0</div>
+                                </button>
+                                <button onclick="selectOption('milk', 'coconut', 200)" class="option-btn p-3 text-left rounded-xl border border-coffee-600 bg-coffee-900 hover:border-gold-500 transition-all" data-category="milk" data-value="coconut">
+                                    <div class="font-semibold text-cream text-sm">Fresh Coconut Milk</div>
+                                    <div class="text-xs text-gold-500 mt-1">+ LKR 200</div>
+                                </button>
+                                <button onclick="selectOption('milk', 'dairy', 150)" class="option-btn p-3 text-left rounded-xl border border-coffee-600 bg-coffee-900 hover:border-gold-500 transition-all col-span-2 sm:col-span-1" data-category="milk" data-value="dairy">
+                                    <div class="font-semibold text-cream text-sm">Steamed Whole Milk</div>
+                                    <div class="text-xs text-gold-500 mt-1">+ LKR 150</div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Spice Infusion -->
+                        <div>
+                            <label class="block text-xs font-bold text-gold-500 uppercase tracking-wider mb-3">3. Ceylon Spice Infusion</label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button onclick="selectOption('spice', 'cinnamon', 250)" class="option-btn p-3 text-left rounded-xl border border-coffee-600 bg-coffee-900 hover:border-gold-500 transition-all active-option" data-category="spice" data-value="cinnamon">
+                                    <div class="font-semibold text-cream text-sm">Ceylon Cinnamon Dust</div>
+                                    <div class="text-xs text-gold-500 mt-1">+ LKR 250</div>
+                                </button>
+                                <button onclick="selectOption('spice', 'cardamom', 300)" class="option-btn p-3 text-left rounded-xl border border-coffee-600 bg-coffee-900 hover:border-gold-500 transition-all" data-category="spice" data-value="cardamom">
+                                    <div class="font-semibold text-cream text-sm">Crushed Cardamom Pods</div>
+                                    <div class="text-xs text-gold-500 mt-1">+ LKR 300</div>
+                                </button>
+                                <button onclick="selectOption('spice', 'jaggery', 200)" class="option-btn p-3 text-left rounded-xl border border-coffee-600 bg-coffee-900 hover:border-gold-500 transition-all" data-category="spice" data-value="jaggery">
+                                    <div class="font-semibold text-cream text-sm">Kithul Jaggery Drizzle</div>
+                                    <div class="text-xs text-gold-500 mt-1">+ LKR 200</div>
+                                </button>
+                                <button onclick="selectOption('spice', 'plain', 0)" class="option-btn p-3 text-left rounded-xl border border-coffee-600 bg-coffee-900 hover:border-gold-500 transition-all" data-category="spice" data-value="plain">
+                                    <div class="font-semibold text-cream text-sm">No Added Spice</div>
+                                    <div class="text-xs text-cream/50 mt-1">+ LKR 0</div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Brew Preview & Summary -->
+                    <div class="lg:col-span-5 bg-coffee-800 border border-gold-500/30 p-6 sm:p-8 rounded-2xl shadow-2xl flex flex-col justify-between sticky top-28">
+                        <div>
+                            <div class="flex items-center justify-between pb-4 border-b border-coffee-700">
+                                <h3 class="font-serif text-xl font-bold text-cream">Brew Recipe Summary</h3>
+                                <span class="text-xs font-mono bg-gold-500/10 text-gold-500 px-2.5 py-1 rounded-full border border-gold-500/20">Custom Recipe</span>
+                            </div>
+
+                            <!-- Live Mug Graphic Visualizer -->
+                            <div class="my-6 p-6 bg-coffee-900 rounded-xl border border-coffee-700 flex flex-col items-center justify-center relative">
+                                <div class="w-24 h-28 border-4 border-gold-500/70 rounded-b-3xl relative overflow-hidden flex flex-col justify-end bg-coffee-900">
+                                    <div id="visual-milk" class="w-full bg-amber-100 transition-all duration-500" style="height: 0%;"></div>
+                                    <div id="visual-base" class="w-full bg-amber-950 transition-all duration-500" style="height: 70%;"></div>
+                                </div>
+                                <div id="visual-spice" class="mt-2 text-xs text-gold-500 font-semibold italic text-center">
+                                    ✨ Infused with Ceylon Cinnamon Dust
+                                </div>
+                            </div>
+
+                            <div class="space-y-2 text-sm text-cream/80">
+                                <div class="flex justify-between">
+                                    <span>Base Drink:</span>
+                                    <span id="summary-base" class="font-medium text-cream">Double Espresso</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Milk Choice:</span>
+                                    <span id="summary-milk" class="font-medium text-cream">Black / Pure</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Spice Touch:</span>
+                                    <span id="summary-spice" class="font-medium text-cream">Ceylon Cinnamon Dust</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 pt-4 border-t border-coffee-700 flex justify-between items-baseline">
+                                <span class="text-sm font-semibold uppercase text-cream/60">Total Cost (LKR):</span>
+                                <span id="total-price" class="font-serif text-3xl font-bold text-gold-500">LKR 1,000</span>
+                            </div>
+                        </div>
+
+                        <button onclick="addToCart()" class="mt-8 w-full py-4 text-base font-bold text-coffee-900 bg-gold-500 hover:bg-gold-400 rounded-xl transition-all duration-300 shadow-lg flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cart-plus"></i> Add Brew To Order
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Tiers Section (LKR) -->
+        <section id="pricing" class="py-20 px-4 max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs uppercase tracking-widest text-gold-500 font-semibold mb-2">Curated Membership & Combo Passes</h2>
+                <h3 class="font-serif text-3xl sm:text-5xl font-bold text-cream">Select Your Brew Tier</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+                <!-- Tier 1 -->
+                <div class="bg-coffee-900/80 border border-coffee-700 rounded-2xl p-8 flex flex-col justify-between hover:border-gold-500/50 transition-all">
+                    <div>
+                        <span class="text-xs font-semibold text-cream/60 uppercase tracking-widest">Daily Delight</span>
+                        <h4 class="font-serif text-2xl font-bold text-cream mt-1 mb-4">Daily Spark Tier</h4>
+                        <div class="flex items-baseline mb-6">
+                            <span class="font-serif text-3xl sm:text-4xl font-bold text-gold-500">LKR 1,200</span>
+                            <span class="text-xs text-cream/60 ml-2">/ day</span>
+                        </div>
+                        <ul class="space-y-3 text-sm text-cream/80 mb-8">
+                            <li class="flex items-center"><i class="fa-solid fa-check text-gold-500 mr-2"></i> 1x Single Origin Pour-Over</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-gold-500 mr-2"></i> 1x Fresh Ceylon Bakery Item</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-gold-500 mr-2"></i> High-speed WiFi Lounge Access</li>
+                        </ul>
+                    </div>
+                    <button onclick="selectTier('Daily Spark Tier', 1200)" class="w-full py-3 bg-coffee-700 hover:bg-coffee-600 text-cream font-semibold rounded-xl transition-colors border border-coffee-600">
+                        Choose Tier
+                    </button>
+                </div>
+
+                <!-- Tier 2 (Highlighted) -->
+                <div class="bg-gradient-to-b from-coffee-800 to-coffee-900 border-2 border-gold-500 rounded-2xl p-8 flex flex-col justify-between relative shadow-2xl transform md:-translate-y-2">
+                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gold-500 text-coffee-900 text-xs font-bold uppercase px-3 py-1 rounded-full shadow">
+                        Most Popular
+                    </div>
+                    <div>
+                        <span class="text-xs font-semibold text-gold-500 uppercase tracking-widest">Weekly Pass</span>
+                        <h4 class="font-serif text-2xl font-bold text-cream mt-1 mb-4">Coffee Artisan Pass</h4>
+                        <div class="flex items-baseline mb-6">
+                            <span class="font-serif text-3xl sm:text-4xl font-bold text-gold-500">LKR 4,500</span>
+                            <span class="text-xs text-cream/60 ml-2">/ week</span>
+                        </div>
+                        <ul class="space-y-3 text-sm text-cream/80 mb-8">
+                            <li class="flex items-center"><i class="fa-solid fa-check text-gold-500 mr-2"></i> Unlimited Daily Batch Brews</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-gold-500 mr-2"></i> 2x Specialty Spice Cold Brews</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-gold-500 mr-2"></i> 15% Off Whole Coffee Bean Bags</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-gold-500 mr-2"></i> Reserved Quiet Work Booth</li>
+                        </ul>
+                    </div>
+                    <button onclick="selectTier('Coffee Artisan Pass', 4500)" class="w-full py-3 bg-gold-500 hover:bg-gold-400 text-coffee-900 font-bold rounded-xl transition-colors shadow-md">
+                        Get Weekly Pass
+                    </button>
+                </div>
+
+                <!-- Tier 3 -->
+                <div class="bg-coffee-900/80 border border-coffee-700 rounded-2xl p-8 flex flex-col justify-between hover:border-gold-500/50 transition-all">
+                    <div>
+                        <span class="text-xs font-semibold text-cream/60 uppercase tracking-widest">VIP Monthly</span>
+                        <h4 class="font-serif text-2xl font-bold text-cream mt-1 mb-4">Connoisseur Vault</h4>
+                        <div class="flex items-baseline mb-6">
+                            <span class="font-serif text-3xl sm:text-4xl font-bold text-gold-500">LKR 16,000</span>
+                            <span class="text-xs text-cream/60 ml-2">/ month</span>
+                        </div>
+                        <ul class="space-y-3 text-sm text-cream/80 mb-8">
+                            <li class="flex items-center"><i class="fa-solid fa-check text-gold-500 mr-2"></i> Unlimited Artisanal Specialty Drinks</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-gold-500 mr-2"></i> VIP Cupping & Tasting Flights</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-gold-500 mr-2"></i> Free Monthly 250g Reserve Bag</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-gold-500 mr-2"></i> Priority Event Invitations</li>
+                        </ul>
+                    </div>
+                    <button onclick="selectTier('Connoisseur Vault', 16000)" class="w-full py-3 bg-coffee-700 hover:bg-coffee-600 text-cream font-semibold rounded-xl transition-colors border border-coffee-600">
+                        Join Vault
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- "How We Built This": AI Agent & Prompts Breakdown -->
+        <section id="built-how" class="py-20 px-4 bg-coffee-900/90 border-t border-coffee-700">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-12">
+                    <span class="px-3 py-1 bg-gold-500/10 border border-gold-500/30 text-gold-500 text-xs font-bold uppercase rounded-full">AI Architecture</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cream mt-3">How We Built This Site</h2>
+                    <p class="text-cream/70 text-sm mt-2">Designed & generated completely using Gemini AI in under 15 minutes.</p>
+                </div>
+
+                <div class="bg-coffee-800 border border-coffee-700 rounded-2xl p-6 sm:p-8 space-y-6">
+                    <div class="flex items-center space-x-4 pb-6 border-b border-coffee-700">
+                        <div class="w-12 h-12 rounded-full bg-gold-500/10 border border-gold-500 flex items-center justify-center text-gold-500 text-xl">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-cream">AI Agent Engine: Gemini AI</h3>
+                            <p class="text-xs text-cream/60">Single-prompt front-end web layout generation, state management, and Web Speech API integration.</p>
+                        </div>
+                    </div>
+
+                    <h4 class="text-sm font-bold text-gold-500 uppercase tracking-wider">Top 3 Prompts Executed:</h4>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-coffee-900 p-4 rounded-xl border border-coffee-700 text-xs sm:text-sm">
+                            <span class="font-bold text-gold-500 block mb-1">Prompt 1: Visual Theme & Aesthetic Setup</span>
+                            <code class="text-cream/80 block font-mono">"Design a modern high-converting café web application for 'Ceylon Brew Lab' with dark roasted coffee colors (#1B120C), gold accents (#D4AF37), Playfair typography, and responsive grid system."</code>
+                        </div>
+
+                        <div class="bg-coffee-900 p-4 rounded-xl border border-coffee-700 text-xs sm:text-sm">
+                            <span class="font-bold text-gold-500 block mb-1">Prompt 2: Interactive Drink Builder & Calculations</span>
+                            <code class="text-cream/80 block font-mono">"Implement a working interactive Ceylon spice drink builder allowing real-time selection of espresso/coldbrew, local coconut milk, cinnamon/cardamom, calculating LKR price and updating cart state dynamically."</code>
+                        </div>
+
+                        <div class="bg-coffee-900 p-4 rounded-xl border border-coffee-700 text-xs sm:text-sm">
+                            <span class="font-bold text-gold-500 block mb-1">Prompt 3: Interactive Speaking Mascot</span>
+                            <code class="text-cream/80 block font-mono">"Create 'Kavi the Coffee Bear' SVG mascot character that speaks dynamically when clicked using Web Speech API (speechSynthesis) with fallback interactive speech bubbles."</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-coffee-800 border border-gold-500/40 rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+            <button onclick="toggleCartModal()" class="absolute top-4 right-4 text-cream/60 hover:text-gold-500">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <h3 class="font-serif text-2xl font-bold text-cream mb-4">Your Order Cart</h3>
+            <div id="cart-items-list" class="space-y-3 max-h-60 overflow-y-auto pr-1 mb-6">
+                <!-- Items populated dynamically -->
+                <p class="text-cream/50 text-sm text-center py-4">Your cart is currently empty.</p>
+            </div>
+            <div class="border-t border-coffee-700 pt-4 flex justify-between items-center mb-6">
+                <span class="font-bold text-cream">Total:</span>
+                <span id="cart-modal-total" class="font-serif text-2xl font-bold text-gold-500">LKR 0</span>
+            </div>
+            <button onclick="checkoutOrder()" class="w-full py-3 bg-gold-500 hover:bg-gold-400 text-coffee-900 font-bold rounded-xl transition-all">
+                Proceed to Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 bg-gold-500 text-coffee-900 font-semibold px-4 py-3 rounded-xl shadow-2xl transition-all duration-300 transform translate-y-20 opacity-0 flex items-center gap-2">
+        <i class="fa-solid fa-circle-check"></i> <span id="toast-msg">Item added to cart!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-coffee-900 border-t border-coffee-700 py-12 px-4 text-sm text-cream/60">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 mb-8 text-center md:text-left">
+            <div>
+                <h4 class="font-serif text-lg font-bold text-cream mb-2">CEYLON BREW LAB</h4>
+                <p class="text-xs text-cream/60">Crafting Sri Lanka's finest artisanal roasts and indigenous spice cold brews in Colombo.</p>
+            </div>
+            <div>
+                <h4 class="font-semibold text-cream mb-2">Visit Our Lounge</h4>
+                <p class="text-xs">42 Galle Road, Colombo 03, Sri Lanka</p>
+                <p class="text-xs mt-1">Open Daily: 7:00 AM - 10:00 PM</p>
+            </div>
+            <div>
+                <h4 class="font-semibold text-cream mb-2">Connect With Us</h4>
+                <div class="flex justify-center md:justify-start space-x-4 text-lg text-gold-500">
+                    <a href="#" class="hover:text-gold-400" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="hover:text-gold-400" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="hover:text-gold-400" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto pt-6 border-t border-coffee-800 flex flex-col sm:flex-row justify-between items-center text-xs space-y-3 sm:space-y-0">
+            <div>
+                Built with Gemini AI | <span class="text-gold-500 font-semibold">Built in 15 mins with AI</span>
+            </div>
+            <div>
+                &copy; 2026 Ceylon Brew Lab. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Logic Script -->
+    <script>
+        // State Management
+        const currentRecipe = {
+            base: { name: 'Double Espresso', price: 750, val: 'espresso' },
+            milk: { name: 'Black / Pure', price: 0, val: 'none' },
+            spice: { name: 'Ceylon Cinnamon Dust', price: 250, val: 'cinnamon' }
+        };
+
+        let cart = [];
+
+        const mascotQuotes = [
+            "Welcome to Ceylon Brew Lab! Need a caffeine boost today?",
+            "Did you know? Organic Ceylon Cinnamon enhances natural espresso sweetness!",
+            "Our Kotmale beans are grown 1,200 meters above sea level for peak smoothness.",
+            "Try adding Kithul Jaggery drizzle to your cold brew—it's an island favorite!",
+            "Enjoying your stay? Reserve a weekly Artisan Pass for unlimited daily brews!"
+        ];
+
+        // Mascot Speech API & Fallback
+        function speakMascotQuote() {
+            const quote = mascotQuotes[Math.floor(Math.random() * mascotQuotes.length)];
+            const speechBubble = document.getElementById('mascot-speech');
+            
+            // Visual text update
+            speechBubble.textContent = `"${quote}"`;
+
+            // Web Speech API
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel(); // Stop ongoing speech
+                const utterance = new SpeechSynthesisUtterance(quote);
+                utterance.pitch = 1.1;
+                utterance.rate = 0.95;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Option Selection Logic
+        function selectOption(category, value, price) {
+            // Update active styling
+            const buttons = document.querySelectorAll(`[data-category="${category}"]`);
+            buttons.forEach(btn => {
+                if (btn.getAttribute('data-value') === value) {
+                    btn.classList.add('border-gold-500', 'bg-coffee-700/80');
+                    btn.classList.remove('border-coffee-600', 'bg-coffee-900');
+                } else {
+                    btn.classList.remove('border-gold-500', 'bg-coffee-700/80');
+                    btn.classList.add('border-coffee-600', 'bg-coffee-900');
+                }
+            });
+
+            // Name mapping
+            let name = value;
+            if (value === 'espresso') name = 'Double Espresso';
+            if (value === 'coldbrew') name = 'Ceylon Cold Brew';
+            if (value === 'pourover') name = 'Hand Pour-Over';
+            if (value === 'none') name = 'Black / Pure';
+            if (value === 'coconut') name = 'Fresh Coconut Milk';
+            if (value === 'dairy') name = 'Steamed Whole Milk';
+            if (value === 'cinnamon') name = 'Ceylon Cinnamon Dust';
+            if (value === 'cardamom') name = 'Crushed Cardamom Pods';
+            if (value === 'jaggery') name = 'Kithul Jaggery Drizzle';
+            if (value === 'plain') name = 'No Added Spice';
+
+            currentRecipe[category] = { name, price, val: value };
+
+            updateSummary();
+        }
+
+        function updateSummary() {
+            const total = currentRecipe.base.price + currentRecipe.milk.price + currentRecipe.spice.price;
+            
+            document.getElementById('summary-base').textContent = currentRecipe.base.name;
+            document.getElementById('summary-milk').textContent = currentRecipe.milk.name;
+            document.getElementById('summary-spice').textContent = currentRecipe.spice.name;
+            document.getElementById('total-price').textContent = `LKR ${total.toLocaleString()}`;
+
+            // Visual Graphic Update
+            const visualMilk = document.getElementById('visual-milk');
+            const visualBase = document.getElementById('visual-base');
+            const visualSpice = document.getElementById('visual-spice');
+
+            if (currentRecipe.milk.val !== 'none') {
+                visualMilk.style.height = '35%';
+                visualBase.style.height = '45%';
+            } else {
+                visualMilk.style.height = '0%';
+                visualBase.style.height = '75%';
+            }
+
+            if (currentRecipe.spice.val !== 'plain') {
+                visualSpice.textContent = `✨ Infused with ${currentRecipe.spice.name}`;
+            } else {
+                visualSpice.textContent = `☕ Clean Uninfused Brew`;
+            }
+        }
+
+        // Cart Actions
+        function addToCart() {
+            const total = currentRecipe.base.price + currentRecipe.milk.price + currentRecipe.spice.price;
+            const item = {
+                title: `${currentRecipe.base.name} (${currentRecipe.spice.name})`,
+                price: total
+            };
+            cart.push(item);
+            updateCartUI();
+            showToast(`Added ${item.title} to order!`);
+        }
+
+        function selectTier(tierName, price) {
+            cart.push({ title: tierName, price: price });
+            updateCartUI();
+            showToast(`Subscribed to ${tierName}!`);
+        }
+
+        function updateCartUI() {
+            document.getElementById('cart-count').textContent = cart.length;
+            
+            const listEl = document.getElementById('cart-items-list');
+            if (cart.length === 0) {
+                listEl.innerHTML = `<p class="text-cream/50 text-sm text-center py-4">Your cart is currently empty.</p>`;
+                document.getElementById('cart-modal-total').textContent = `LKR 0`;
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+            cart.forEach((item, idx) => {
+                total += item.price;
+                html += `
+                    <div class="flex justify-between items-center bg-coffee-900 p-3 rounded-lg border border-coffee-700 text-sm">
+                        <div>
+                            <div class="font-medium text-cream">${item.title}</div>
+                            <div class="text-xs text-gold-500">LKR ${item.price.toLocaleString()}</div>
+                        </div>
+                        <button onclick="removeFromCart(${idx})" class="text-rose-400 hover:text-rose-300 text-xs px-2 py-1">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+            });
+            listEl.innerHTML = html;
+            document.getElementById('cart-modal-total').textContent = `LKR ${total.toLocaleString()}`;
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function toggleCartModal() {
+            const modal = document.getElementById('cart-modal');
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function checkoutOrder() {
+            if (cart.length === 0) {
+                showToast('Your cart is empty!');
+                return;
+            }
+            cart = [];
+            updateCartUI();
+            toggleCartModal();
+            showToast('Order placed successfully! Welcome to Ceylon Brew Lab.');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Initialize state on load
+        window.onload = function() {
+            updateSummary();
+        };
+    </script>
+</body>
+</html>
